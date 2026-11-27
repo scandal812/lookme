@@ -40,6 +40,18 @@ onScroll();
 const cookie = document.querySelector('.cookie');
 let agreed = false;
 try { agreed = localStorage.getItem('lookme-cookie') === '1'; } catch (e) { /* приватный режим */ }
+// Яндекс Метрика. shortcut: только для демо грузится без согласия; на боевом сайте вызывать loadMetrika() после «Принять» (152-ФЗ)
+const loadMetrika = () => {
+  if (window.ym) return;
+  window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
+  window.ym.l = Date.now();
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://mc.yandex.ru/metrika/tag.js?id=114722117';
+  document.head.appendChild(s);
+  window.ym(114722117, 'init', { ssr: true, webvisor: true, clickmap: true, ecommerce: 'dataLayer', referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
+};
+loadMetrika();
 // Баннер появляется после первого экрана, чтобы не закрывать кнопку записи.
 const showCookie = () => {
   if (agreed || window.scrollY < window.innerHeight * 0.8) return;
